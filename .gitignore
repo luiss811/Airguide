@@ -9,6 +9,8 @@ gen.conf
 sca-report.json
 zap_report.html
 
-
+*.test.ts
+t/
 .scannerwork
 .env
+.env.development

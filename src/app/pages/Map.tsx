@@ -186,7 +186,7 @@ export default function MapPage() {
 
     const { isLoaded, loadError } = useJsApiLoader({
         id: 'google-map-script',
-        googleMapsApiKey: import.meta.env.VITE_API_GOOGLE_MAPS,
+        googleMapsApiKey: import.meta.env.API_GOOGLE_MAPS,
     });
 
     const [map, setMap] = useState<google.maps.Map | null>(null);
