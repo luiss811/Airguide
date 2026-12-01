@@ -61,15 +61,13 @@ cd Airguide
 npm install --legacy-peer-deps
 ```
 
-### 4. Configuración de Variables de Entorno (.env)
-
-### 5. Ahora sí, en la terminal del servidor backend (Terminal 2), ejecuta el comando 
+### 4. Ahora sí, en la terminal del servidor backend (Terminal 2), ejecuta el comando 
 ```bash 
 npm run dev
 ```
 . Eso debe de inciar el servidor.
 
-### 6. En la terminal del frontend (Terminal 1), ejecuta el comando 
+### 5. En la terminal del frontend (Terminal 1), ejecuta el comando 
 ```bash 
 npm run dev
 ```

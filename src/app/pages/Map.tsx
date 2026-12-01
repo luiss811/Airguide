@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { MapPin, Navigation, Building2, Route as RouteIcon, X, LocateFixed, Eye, Calendar, Clock, ClipboardCheck } from 'lucide-react';
 import logoUTEQ from '../../styles/images/letras_uteq_azul2025.png';
 import { useEdificios, useEventos, useProfesores } from '../hooks';
@@ -6,7 +6,8 @@ import { useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { SearchBar } from '../components/SearchBar';
-import { GoogleMap, useJsApiLoader, Marker, DirectionsRenderer, Polyline } from '@react-google-maps/api';
+import { GoogleMap, Marker, DirectionsRenderer, Polyline } from '@react-google-maps/api';
+import { MapsApiLoader } from '../components/MapsApiLoader';
 import { toast } from 'sonner';
 import { API_URL } from '../config/api';
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '../components/ui/carousel';
@@ -175,6 +176,10 @@ function findShortestPath(
 }
 
 export default function MapPage() {
+    return <MapsApiLoader><MapPageContent /></MapsApiLoader>;
+}
+
+function MapPageContent() {
     const navigate = useNavigate();
     const { user, logout } = useAuth();
     const { edificios } = useEdificios();
@@ -183,11 +188,6 @@ export default function MapPage() {
 
     const [caminosRoutePath, setCaminosRoutePath] = useState<google.maps.LatLngLiteral[] | null>(null);
     const [activeTab, setActiveTab] = useState<'curso' | 'proximos'>('curso');
-
-    const { isLoaded, loadError } = useJsApiLoader({
-        id: 'google-map-script',
-        googleMapsApiKey: import.meta.env.API_GOOGLE_MAPS,
-    });
 
     const [map, setMap] = useState<google.maps.Map | null>(null);
     const watchIdRef = useRef<number | null>(null);
@@ -626,8 +626,6 @@ export default function MapPage() {
         return e.activo && start > now;
     });
 
-    if (loadError) return <div className="h-screen flex items-center justify-center">No pudimos cargar las rutas locales. Las rutas serán generadas por Google Maps, esto puede generar rutas erroneas</div>;
-
     return (
         <div className="h-screen flex flex-col">
             <header className="bg-[var(--app-header-bg)] border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between">
@@ -721,7 +719,6 @@ export default function MapPage() {
 
                 {/* Mapa */}
                 <div className="lg:col-span-8 relative h-full min-h-0">
-                    {isLoaded ? (
                         <GoogleMap
                             mapContainerStyle={containerStyle}
                             center={center}
@@ -869,9 +866,6 @@ export default function MapPage() {
                                 );
                             })}
                         </GoogleMap>
-                    ) : (
-                        <div className="h-full flex items-center justify-center">Cargando mapas...</div>
-                    )}
 
                     {/* BOTÓN GPS */}
                     <button
